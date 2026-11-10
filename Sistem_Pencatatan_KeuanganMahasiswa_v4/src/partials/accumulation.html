@@ -1,0 +1,65 @@
+      <!-- ---------- AKUMULASI ---------- -->
+      <section id="view-accumulation" class="view" hidden>
+        <header class="page-head">
+          <button type="button" class="icon-btn round" data-go="home" aria-label="Kembali ke beranda">
+            <span data-icon="back" data-size="20"></span>
+          </button>
+          <h2 tabindex="-1">Akumulasi</h2>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Jenis akumulasi">
+          <button type="button" role="tab" id="tab-daily" aria-controls="panel-daily"
+            aria-selected="true" data-accum-tab="daily">Per Tanggal</button>
+          <button type="button" role="tab" id="tab-monthly" aria-controls="panel-monthly"
+            aria-selected="false" data-accum-tab="monthly">Per Bulan</button>
+        </div>
+
+        <div id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
+          <div class="month-nav bar" data-month-nav>
+            <button type="button" class="icon-btn" data-step="-1" aria-label="Bulan sebelumnya">
+              <span data-icon="chevronLeft" data-size="18"></span>
+            </button>
+            <strong data-month-label></strong>
+            <button type="button" class="icon-btn" data-step="1" aria-label="Bulan berikutnya">
+              <span data-icon="chevronRight" data-size="18"></span>
+            </button>
+          </div>
+
+          <div class="stat-grid" id="daily-summary"></div>
+
+          <section class="card">
+            <div class="card-head">
+              <h3>Akumulasi per Tanggal</h3>
+              <label class="check">
+                <input type="checkbox" id="show-all-days"> Semua tanggal
+              </label>
+            </div>
+            <p class="hint">Ketuk tanggal untuk melihat transaksi hari itu. Kolom Saldo adalah saldo di akhir hari, dihitung dari saldo awal bulan.</p>
+            <div class="table-wrap">
+              <table class="acc-table" id="daily-table"></table>
+            </div>
+          </section>
+        </div>
+
+        <div id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" hidden>
+          <div class="month-nav bar" data-year-nav>
+            <button type="button" class="icon-btn" data-step="-1" aria-label="Tahun sebelumnya">
+              <span data-icon="chevronLeft" data-size="18"></span>
+            </button>
+            <strong data-year-label></strong>
+            <button type="button" class="icon-btn" data-step="1" aria-label="Tahun berikutnya">
+              <span data-icon="chevronRight" data-size="18"></span>
+            </button>
+          </div>
+
+          <div class="stat-grid" id="monthly-summary"></div>
+
+          <section class="card">
+            <div class="card-head"><h3>Akumulasi per Bulan</h3></div>
+            <p class="hint">Ketuk nama bulan untuk melihat rincian per tanggalnya. Kolom Saldo adalah saldo di akhir bulan.</p>
+            <div class="table-wrap">
+              <table class="acc-table" id="monthly-table"></table>
+            </div>
+          </section>
+        </div>
+      </section>

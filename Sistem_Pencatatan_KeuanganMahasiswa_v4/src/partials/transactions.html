@@ -1,0 +1,44 @@
+      <!-- ---------- CATAT TRANSAKSI ---------- -->
+      <section id="view-add" class="view" hidden>
+        <header class="page-head">
+          <button type="button" class="icon-btn round" data-go="home" aria-label="Kembali ke beranda">
+            <span data-icon="back" data-size="20"></span>
+          </button>
+          <h2 id="form-title" tabindex="-1">Form Pencatatan Transaksi</h2>
+        </header>
+
+        <section class="card">
+          <form id="transaction-form" novalidate>
+            <div class="segmented" id="type-switch" role="group" aria-label="Jenis transaksi">
+              <button type="button" data-type="income">Pemasukan</button>
+              <button type="button" data-type="expense">Pengeluaran</button>
+              <button type="button" data-type="saving">Nabung</button>
+              <button type="button" data-type="withdraw">Tarik Tabungan</button>
+            </div>
+            <input id="type" name="type" type="hidden" value="income">
+
+            <label for="amount">Nominal (Rp)</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal"
+              autocomplete="off" placeholder="Contoh: 50.000">
+            <p class="hint" id="amount-preview" aria-live="polite"></p>
+
+            <label for="category">Kategori</label>
+            <input id="category" name="category" type="text" maxlength="40"
+              autocomplete="off" placeholder="Contoh: Uang saku">
+            <div class="chips" id="category-chips" aria-label="Saran kategori"></div>
+
+            <label for="date">Tanggal</label>
+            <input id="date" name="date" type="date">
+
+            <label for="description">Keterangan</label>
+            <input id="description" name="description" type="text" maxlength="200"
+              placeholder="Keterangan transaksi (opsional)">
+
+            <p class="hint" id="form-hint"></p>
+
+            <button type="submit" id="form-submit">Simpan Transaksi</button>
+            <button type="button" class="secondary-button" id="form-cancel" hidden>Batal</button>
+            <p id="message" role="status"></p>
+          </form>
+        </section>
+      </section>

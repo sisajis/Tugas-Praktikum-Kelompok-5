@@ -1,0 +1,23 @@
+  <!-- Dialog notifikasi -->
+  <dialog id="notif-dialog" aria-labelledby="notif-title">
+    <div class="dialog-head">
+      <h3 id="notif-title">Notifikasi</h3>
+      <button type="button" class="icon-btn" id="notif-close" aria-label="Tutup">
+        <span data-icon="plus" data-size="20" class="rot45"></span>
+      </button>
+    </div>
+    <ul class="notif-list" id="notif-list"></ul>
+  </dialog>
+
+  <!-- Dialog konfirmasi hapus -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">Hapus transaksi?</h3>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary-button" id="confirm-cancel">Batal</button>
+      <button type="button" class="danger-button" id="confirm-ok">Hapus</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="print-area" aria-hidden="true"></div>

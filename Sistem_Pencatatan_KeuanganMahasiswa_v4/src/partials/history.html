@@ -1,0 +1,31 @@
+      <!-- ---------- RIWAYAT ---------- -->
+      <section id="view-history" class="view" hidden>
+        <header class="page-head">
+          <button type="button" class="icon-btn round" data-go="home" aria-label="Kembali ke beranda">
+            <span data-icon="back" data-size="20"></span>
+          </button>
+          <h2 tabindex="-1">Riwayat Transaksi</h2>
+        </header>
+
+        <section class="card filters">
+          <div class="search-field">
+            <span data-icon="search" data-size="18"></span>
+            <input id="history-search" type="search" placeholder="Cari kategori atau keterangan"
+              aria-label="Cari transaksi">
+          </div>
+          <div class="filter-row">
+            <select id="history-month" aria-label="Filter bulan"></select>
+            <select id="history-type" aria-label="Filter jenis">
+              <option value="all">Semua jenis</option>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+              <option value="saving">Tabungan</option>
+              <option value="withdraw">Tarik Tabungan</option>
+            </select>
+          </div>
+          <p class="hint" id="history-summary" aria-live="polite"></p>
+        </section>
+
+        <div id="transaction-list"></div>
+        <button type="button" class="secondary-button wide" id="history-more" hidden>Tampilkan lebih banyak</button>
+      </section>

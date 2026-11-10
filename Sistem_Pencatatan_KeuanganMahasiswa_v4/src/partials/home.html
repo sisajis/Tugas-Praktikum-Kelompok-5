@@ -1,0 +1,134 @@
+      <!-- ---------- BERANDA / DASHBOARD ---------- -->
+      <section id="view-home" class="view">
+        <div class="home-top">
+          <button type="button" class="profile" data-go="settings" aria-label="Buka pengaturan profil">
+            <span class="avatar" id="avatar">
+              <span id="avatar-initial">?</span>
+              <img id="avatar-photo" alt="" hidden>
+            </span>
+            <span class="profile-text">
+              <strong id="profile-name"></strong>
+              <small id="user-email"></small>
+            </span>
+          </button>
+          <div class="top-actions">
+            <button type="button" class="icon-btn round" id="theme-toggle" aria-label="Ganti tema">
+              <span id="theme-icon" data-icon="moon" data-size="20"></span>
+            </button>
+            <button type="button" class="icon-btn round" id="bell-btn" aria-label="Notifikasi">
+              <span data-icon="bell" data-size="20"></span>
+              <span class="bell-dot" id="bell-dot" hidden></span>
+            </button>
+          </div>
+        </div>
+
+        <section class="hero" aria-label="Ringkasan saldo">
+          <div class="hero-row">
+            <span class="pill" id="greeting"></span>
+            <span class="hero-date" id="today-label"></span>
+          </div>
+
+          <div class="hero-balance">
+            <div>
+              <small>Saldo saat ini</small>
+              <strong id="balance">Rp0</strong>
+            </div>
+            <dl class="hero-side">
+              <div><dt>Pemasukan total</dt><dd id="income">Rp0</dd></div>
+              <div><dt>Pengeluaran total</dt><dd id="expense-total">Rp0</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero-divider"></div>
+
+          <div class="month-nav on-blue" data-month-nav>
+            <button type="button" class="icon-btn" data-step="-1" aria-label="Bulan sebelumnya">
+              <span data-icon="chevronLeft" data-size="18"></span>
+            </button>
+            <h3>Rekap Keuangan <span data-month-label="relative"></span></h3>
+            <button type="button" class="icon-btn" data-step="1" aria-label="Bulan berikutnya">
+              <span data-icon="chevronRight" data-size="18"></span>
+            </button>
+          </div>
+
+          <div class="recap">
+            <div><small>Pemasukan</small><b id="month-income">Rp0</b></div>
+            <div><small>Pengeluaran</small><b id="month-expense">Rp0</b></div>
+            <div><small>Tabungan</small><b id="month-saving">Rp0</b></div>
+          </div>
+        </section>
+
+        <div class="pair">
+          <section class="card mini" aria-label="Total tabungan">
+            <span class="mini-icon saving" data-icon="saving" data-size="20"></span>
+            <small>Total tabungan</small>
+            <strong id="savings-total">Rp0</strong>
+            <small>Terpisah dari saldo</small>
+            <button type="button" class="link-button" data-go="add" data-type="saving">Tambah tabungan</button>
+          </section>
+          <section class="card mini" aria-label="Anggaran bulan ini">
+            <span class="mini-icon budget" data-icon="wallet" data-size="20"></span>
+            <small>Anggaran bulan ini</small>
+            <strong id="budget-text">Belum diatur</strong>
+            <small id="budget-sub"></small>
+            <div class="progress" id="budget-progress" hidden>
+              <i id="budget-bar"></i>
+            </div>
+            <button type="button" class="link-button" id="budget-link" data-go="settings">Atur anggaran</button>
+          </section>
+        </div>
+
+        <nav class="menu-grid" aria-label="Menu utama">
+          <button type="button" class="menu-item" data-go="add" data-type="income">
+            <span class="menu-icon" data-icon="income" data-size="26"></span>
+            <span>Masuk Saldo</span>
+          </button>
+          <button type="button" class="menu-item" data-go="add" data-type="expense">
+            <span class="menu-icon" data-icon="expense" data-size="26"></span>
+            <span>Pengeluaran</span>
+          </button>
+          <button type="button" class="menu-item" data-go="add" data-type="saving">
+            <span class="menu-icon" data-icon="saving" data-size="26"></span>
+            <span>Nabung</span>
+          </button>
+          <button type="button" class="menu-item" data-go="history">
+            <span class="menu-icon" data-icon="history" data-size="26"></span>
+            <span>Riwayat Transaksi</span>
+          </button>
+          <button type="button" class="menu-item" data-go="accumulation">
+            <span class="menu-icon" data-icon="calendar" data-size="26"></span>
+            <span>Akumulasi</span>
+          </button>
+          <button type="button" class="menu-item" data-go="activity">
+            <span class="menu-icon" data-icon="activity" data-size="26"></span>
+            <span>Aktivitas</span>
+          </button>
+          <button type="button" class="menu-item" data-go="report">
+            <span class="menu-icon" data-icon="report" data-size="26"></span>
+            <span>Cetak Laporan</span>
+          </button>
+          <button type="button" class="menu-item" data-go="settings">
+            <span class="menu-icon" data-icon="settings" data-size="26"></span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Arus Kas <span data-month-label="relative"></span></h3>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="dot income"></i>Pemasukan</span>
+            <span><i class="dot expense"></i>Pengeluaran</span>
+          </div>
+          <div id="home-chart" class="chart-box"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Transaksi Terbaru</h3>
+            <button type="button" class="link-button" data-go="history">Lihat semua</button>
+          </div>
+          <ul class="tx-list" id="recent-list"></ul>
+        </section>
+      </section>

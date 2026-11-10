@@ -1,0 +1,29 @@
+  <!-- ================= HALAMAN MASUK / DAFTAR ================= -->
+  <div id="auth-section" class="auth-wrap">
+    <main class="auth-card">
+      <div class="brand">
+        <span class="brand-mark" data-icon="wallet" data-size="28"></span>
+        <h1>Sistem Pencatatan Keuangan Mahasiswa</h1>
+        <p>Praktikum Implementasi dan Pengujian Sistem Informasi</p>
+      </div>
+
+      <h2 id="auth-title">Masuk</h2>
+      <form id="auth-form">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password"
+          autocomplete="current-password" minlength="6" required>
+
+        <button id="auth-submit" type="submit">Masuk</button>
+        <button id="auth-toggle" class="secondary-button" type="button">
+          Belum punya akun? Daftar
+        </button>
+        <button id="resend-confirmation" class="secondary-button" type="button" hidden>
+          Kirim ulang email konfirmasi
+        </button>
+        <p id="auth-message" role="status"></p>
+      </form>
+    </main>
+  </div>

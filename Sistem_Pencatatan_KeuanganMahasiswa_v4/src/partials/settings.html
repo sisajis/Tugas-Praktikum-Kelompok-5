@@ -1,0 +1,69 @@
+      <!-- ---------- PENGATURAN ---------- -->
+      <section id="view-settings" class="view" hidden>
+        <header class="page-head">
+          <button type="button" class="icon-btn round" data-go="home" aria-label="Kembali ke beranda">
+            <span data-icon="back" data-size="20"></span>
+          </button>
+          <h2 tabindex="-1">Pengaturan</h2>
+        </header>
+
+        <section class="card">
+          <div class="card-head"><h3>Profil Mahasiswa dan Anggaran</h3></div>
+          <form id="profile-form">
+            <label for="profile-photo">Foto profil</label>
+            <div class="profile-photo-editor">
+              <span class="avatar profile-photo-preview">
+                <span id="profile-photo-initial">?</span>
+                <img id="profile-photo-image" alt="Pratinjau foto profil" hidden>
+              </span>
+              <div class="profile-photo-input">
+                <input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp">
+                <small class="hint">JPG, PNG, atau WebP; ukuran maksimal 2 MB. Foto hanya dapat diakses oleh akun Anda.</small>
+              </div>
+            </div>
+
+            <label for="display-name">Nama tampilan</label>
+            <input id="display-name" type="text" maxlength="30" autocomplete="nickname">
+
+            <label for="birth-date">Tanggal lahir</label>
+            <input id="birth-date" type="date" autocomplete="bday">
+
+            <label for="profile-phone">Nomor telepon</label>
+            <input id="profile-phone" type="tel" maxlength="30" autocomplete="tel"
+              placeholder="Contoh: 081234567890">
+
+            <label for="study-program">Program studi</label>
+            <input id="study-program" type="text" maxlength="100" autocomplete="organization-title"
+              placeholder="Contoh: Sistem Informasi">
+
+            <label for="student-id">NIM</label>
+            <input id="student-id" type="text" maxlength="30" autocomplete="off"
+              placeholder="Nomor induk mahasiswa">
+
+            <label for="monthly-budget">Anggaran pengeluaran bulanan (Rp)</label>
+            <input id="monthly-budget" type="number" inputmode="numeric" min="0" step="1"
+              placeholder="Contoh: 1500000">
+            <p class="hint">Kosongkan jika tidak memakai anggaran. Peringatan muncul saat pengeluaran mencapai 80% dan 100%.</p>
+
+            <button type="submit" id="profile-submit">Simpan Pengaturan</button>
+            <p id="profile-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h3>Tampilan</h3></div>
+          <label for="theme-select">Tema</label>
+          <select id="theme-select">
+            <option value="system">Ikuti perangkat</option>
+            <option value="light">Terang</option>
+            <option value="dark">Gelap</option>
+          </select>
+        </section>
+
+        <section class="card account-card">
+          <p>Login sebagai <strong id="settings-email"></strong></p>
+          <button id="sign-out" class="danger-button" type="button">
+            <span data-icon="logout" data-size="18"></span> Keluar
+          </button>
+        </section>
+      </section>

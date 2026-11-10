@@ -1,0 +1,54 @@
+      <!-- ---------- CETAK LAPORAN ---------- -->
+      <section id="view-report" class="view" hidden>
+        <header class="page-head">
+          <button type="button" class="icon-btn round" data-go="home" aria-label="Kembali ke beranda">
+            <span data-icon="back" data-size="20"></span>
+          </button>
+          <h2 tabindex="-1">Cetak Laporan</h2>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Periode laporan">
+          <button type="button" role="tab" aria-selected="true" data-report-scope="month">Bulanan</button>
+          <button type="button" role="tab" aria-selected="false" data-report-scope="year">Tahunan</button>
+        </div>
+
+        <div class="month-nav bar" id="report-month-nav" data-month-nav>
+          <button type="button" class="icon-btn" data-step="-1" aria-label="Bulan sebelumnya">
+            <span data-icon="chevronLeft" data-size="18"></span>
+          </button>
+          <strong data-month-label></strong>
+          <button type="button" class="icon-btn" data-step="1" aria-label="Bulan berikutnya">
+            <span data-icon="chevronRight" data-size="18"></span>
+          </button>
+        </div>
+        <div class="month-nav bar" id="report-year-nav" data-year-nav hidden>
+          <button type="button" class="icon-btn" data-step="-1" aria-label="Tahun sebelumnya">
+            <span data-icon="chevronLeft" data-size="18"></span>
+          </button>
+          <strong data-year-label></strong>
+          <button type="button" class="icon-btn" data-step="1" aria-label="Tahun berikutnya">
+            <span data-icon="chevronRight" data-size="18"></span>
+          </button>
+        </div>
+
+        <div class="stat-grid" id="report-summary"></div>
+
+        <section class="card">
+          <div class="card-head"><h3>Unduh atau Cetak</h3></div>
+          <p class="hint" id="report-hint"></p>
+          <div class="action-list">
+            <button type="button" class="action" id="export-word">
+              <span data-icon="report" data-size="22"></span>
+              <span><strong>Dokumen Word (.doc)</strong><small>Ringkasan, akumulasi, dan rincian transaksi</small></span>
+            </button>
+            <button type="button" class="action" id="export-csv">
+              <span data-icon="table" data-size="22"></span>
+              <span><strong>Berkas CSV</strong><small>Untuk dibuka di Excel atau Google Sheets</small></span>
+            </button>
+            <button type="button" class="action" id="export-print">
+              <span data-icon="printer" data-size="22"></span>
+              <span><strong>Cetak atau simpan PDF</strong><small>Pilih "Simpan sebagai PDF" di dialog cetak</small></span>
+            </button>
+          </div>
+        </section>
+      </section>
