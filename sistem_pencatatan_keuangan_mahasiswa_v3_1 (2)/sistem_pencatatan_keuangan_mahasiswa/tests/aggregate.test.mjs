@@ -22,7 +22,7 @@ import {
   isValidDateString,
   greetingFor
 } from "../src/utils.js";
-import { buildCsv, buildReport } from "../src/export.js";
+import { buildCsv, buildReport, downloadFile } from "../src/export.js";
 import { niceMax } from "../src/charts.js";
 
 const tx = (type, amount, date, category = "Umum", description = "") => ({
@@ -308,4 +308,307 @@ test("validateTransaction: nominal bertitik ribuan dan jenis nabung", () => {
   assert.equal(ok.ok, true);
   assert.equal(ok.value.amount, 50000);
   assert.match(validateTransaction({ ...base, amountText: "abc" }).error, /Nominal harus berupa angka/);
+});
+
+// ==========================================
+// PENGUJIAN TAMBAHAN VALIDASI TRANSAKSI
+// ==========================================
+
+test("validateTransaction: edge case nominal minimum", () => {
+  const input = {
+    type: "expense",
+    amountText: "0,01",
+    category: "Makan",
+    date: "2026-09-25"
+  };
+
+  const result = validateTransaction(input);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.value.amount, 0.01);
+});
+
+test("validateTransaction: nominal melebihi batas maksimum", () => {
+  const input = {
+    type: "expense",
+    amountText: "10000000000",
+    category: "Makan",
+    date: "2026-09-25"
+  };
+
+  const result = validateTransaction(input);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.error, "Nominal terlalu besar.");
+});
+
+test("validateTransaction: kategori tepat 40 karakter", () => {
+  const input = {
+    type: "expense",
+    amountText: "10000",
+    category: "A".repeat(40),
+    date: "2026-09-25"
+  };
+
+  assert.equal(validateTransaction(input).ok, true);
+});
+
+test("validateTransaction: keterangan melebihi 200 karakter", () => {
+  const input = {
+    type: "expense",
+    amountText: "10000",
+    category: "Makan",
+    date: "2026-09-25",
+    description: "A".repeat(201)
+  };
+
+  assert.equal(validateTransaction(input).ok, false);
+});
+
+test("parseBudget: batas maksimum dan nilai negatif", () => {
+  assert.deepEqual(
+    parseBudget("9999999999"),
+    { ok: true, value: 9999999999 }
+  );
+
+  assert.deepEqual(
+    parseBudget("10000000000"),
+    { ok: false, error: "Anggaran terlalu besar." }
+  );
+
+  assert.equal(parseBudget("-1000").ok, false);
+});
+
+// ==========================================
+// PENGUJIAN TAMBAHAN TOTALS DAN FILTER
+// ==========================================
+
+test("totals: daftar transaksi kosong menghasilkan saldo nol", () => {
+  const result = totals([]);
+
+  assert.equal(result.income, 0);
+  assert.equal(result.expense, 0);
+  assert.equal(result.saving, 0);
+  assert.equal(result.withdraw, 0);
+  assert.equal(result.balance, 0);
+});
+
+test("totals: transaksi campuran menghasilkan saldo yang benar", () => {
+  const transactions = [
+    { type: "income", amount: 100000 },
+    { type: "expense", amount: 25000 },
+    { type: "saving", amount: 20000 },
+    { type: "withdraw", amount: 5000 }
+  ];
+
+  const result = totals(transactions);
+
+  assert.equal(result.income, 100000);
+  assert.equal(result.expense, 25000);
+  assert.equal(result.saving, 20000);
+  assert.equal(result.withdraw, 5000);
+  assert.equal(result.balance, 60000);
+});
+
+test("totals: nominal desimal tidak menghasilkan kesalahan pembulatan", () => {
+  const transactions = [
+    { type: "income", amount: 0.1 },
+    { type: "income", amount: 0.2 }
+  ];
+
+  assert.equal(totals(transactions).income, 0.3);
+});
+
+test("filterTransactions: pencarian tidak membedakan huruf besar dan kecil", () => {
+  const transactions = [
+    {
+      type: "expense",
+      transaction_date: "2026-09-10",
+      category: "Makanan",
+      description: "Makan siang"
+    }
+  ];
+
+  const result = filterTransactions(transactions, {
+    query: "MAKAN"
+  });
+
+  assert.equal(result.length, 1);
+});
+
+test("filterTransactions: hasil kosong jika tidak ada transaksi yang cocok", () => {
+  const transactions = [
+    {
+      type: "expense",
+      transaction_date: "2026-09-10",
+      category: "Makanan",
+      description: "Makan siang"
+    }
+  ];
+
+  const result = filterTransactions(transactions, {
+    month: "2026-10"
+  });
+
+  assert.equal(result.length, 0);
+});
+
+// ==========================================
+// PENGUJIAN TAMBAHAN EKSPOR CSV
+// ==========================================
+
+test("buildCsv: menghasilkan header dan data transaksi", () => {
+  const result = buildCsv([
+    {
+      type: "income",
+      transaction_date: "2026-09-10",
+      category: "Gaji",
+      description: "Gaji bulanan",
+      amount: 5000000
+    }
+  ]);
+
+  assert.ok(result.includes("Tanggal;Jenis;Kategori;Keterangan;Nominal"));
+  assert.ok(result.includes("Pemasukan"));
+  assert.ok(result.includes("Gaji"));
+  assert.ok(result.includes("5000000"));
+});
+
+test("buildCsv: data kosong hanya menghasilkan header", () => {
+  const result = buildCsv([]);
+
+  assert.equal(
+    result,
+    "Tanggal;Jenis;Kategori;Keterangan;Nominal"
+  );
+});
+
+test("buildCsv: mengamankan tanda kutip dan titik koma", () => {
+  const result = buildCsv([
+    {
+      type: "expense",
+      transaction_date: "2026-09-10",
+      category: "Makan;Minum",
+      description: 'Makan "siang"',
+      amount: 25000
+    }
+  ]);
+
+  assert.ok(result.includes('"Makan;Minum"'));
+  assert.ok(result.includes('"Makan ""siang"""'));
+});
+
+test("buildCsv: melindungi teks dari CSV injection", () => {
+  const result = buildCsv([
+    {
+      type: "expense",
+      transaction_date: "2026-09-10",
+      category: "=SUM(1+1)",
+      description: "+CMD",
+      amount: 10000
+    }
+  ]);
+
+  assert.ok(result.includes("'=SUM(1+1)"));
+  assert.ok(result.includes("'+CMD"));
+});
+
+// ==========================================
+// MOCK/STUB PENGUJIAN DOWNLOAD FILE
+// ==========================================
+
+test("downloadFile: simulasi proses unduh menggunakan stub browser", async (t) => {
+  let capturedBlob;
+  let capturedFilename;
+  let capturedMimeType;
+  let appended = false;
+  let clicked = false;
+  let removed = false;
+  let revokedUrl = "";
+
+  const hadDocument = Object.hasOwn(globalThis, "document");
+  const originalDocument = globalThis.document;
+
+  const link = {
+    href: "",
+    download: "",
+    click() {
+      clicked = true;
+    },
+    remove() {
+      removed = true;
+    }
+  };
+
+  const documentStub = {
+    createElement(tag) {
+      assert.equal(tag, "a");
+      return link;
+    },
+    body: {
+      append(element) {
+        assert.equal(element, link);
+        appended = true;
+      }
+    }
+  };
+
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    value: documentStub
+  });
+
+  t.after(() => {
+    if (hadDocument) {
+      Object.defineProperty(globalThis, "document", {
+        configurable: true,
+        writable: true,
+        value: originalDocument
+      });
+    } else {
+      delete globalThis.document;
+    }
+  });
+
+  t.mock.method(URL, "createObjectURL", (blob) => {
+    capturedBlob = blob;
+    return "blob:test";
+  });
+
+  t.mock.method(URL, "revokeObjectURL", (url) => {
+    revokedUrl = url;
+  });
+
+  t.mock.method(globalThis, "setTimeout", (callback, delay) => {
+    assert.equal(delay, 1000);
+    callback();
+    return 1;
+  });
+
+  capturedFilename = "laporan.csv";
+  capturedMimeType = "text/csv";
+
+  downloadFile(
+    capturedFilename,
+    capturedMimeType,
+    "Tanggal;Nominal"
+  );
+
+  assert.equal(link.download, "laporan.csv");
+  assert.equal(link.href, "blob:test");
+  assert.equal(appended, true);
+  assert.equal(clicked, true);
+  assert.equal(removed, true);
+  assert.equal(revokedUrl, "blob:test");
+
+  assert.ok(capturedBlob instanceof Blob);
+  assert.equal(
+    capturedBlob.type,
+    "text/csv;charset=utf-8"
+  );
+
+assert.equal(
+  await capturedBlob.text(),
+  "Tanggal;Nominal"
+);
 });
