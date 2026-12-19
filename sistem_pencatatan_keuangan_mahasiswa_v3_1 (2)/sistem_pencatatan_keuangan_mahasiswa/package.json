@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Pencatatan keuangan mahasiswa dengan dashboard, akumulasi harian dan bulanan, serta laporan.",
   "scripts": {
-    "test": "node --test tests/aggregate.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "coverage": "node --experimental-test-coverage --test tests/*.test.mjs"
   }
 }

@@ -7,15 +7,11 @@ import { el, rupiah, rupiahCompact } from "./utils.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-function svg(tag, attrs = {}, ...children) {
+function svg(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
 
   for (const [key, value] of Object.entries(attrs)) {
     node.setAttribute(key, value);
-  }
-
-  for (const child of children) {
-    if (child) node.append(child);
   }
 
   return node;
